@@ -1,0 +1,18 @@
+
+   PASS  Tests\Feature\ProfileRefreshRegressionTest
+  ✓ response format → it accepts the new nested format (profile.likes)   0.80s  
+  ✓ response format → it still accepts the old top-level format          0.03s  
+  ✓ response format → it treats a missing likes field as invalid, not a… 0.04s  
+  ✓ response format → it stores an explicit numeric zero                 0.04s  
+  ✓ response format → it rejects negative and non-numeric likes with ('… 0.04s  
+  ✓ response format → it rejects negative and non-numeric likes with ('… 0.04s  
+  ✓ response format → it rejects negative and non-numeric likes with ('… 0.04s  
+  ✓ failed requests → it keeps the last valid profile on 429 without Re… 0.05s  
+  ✓ failed requests → it keeps the last valid profile on a 500 with an…  0.04s  
+  ✓ failed requests → it keeps the last valid profile on a timeout       0.04s  
+  ✓ ordering and duplicates → it does not let an older revision that ar… 0.04s  
+  ✓ ordering and duplicates → it processes a duplicate delivery of the…  0.04s  
+
+  Tests:    12 passed (41 assertions)
+  Duration: 1.39s
+

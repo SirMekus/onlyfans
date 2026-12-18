@@ -97,6 +97,7 @@ return [
     */
 
     'waits' => [
+        'redis:refresh' => 30,
         'redis:default' => 60,
     ],
 
@@ -197,33 +198,43 @@ return [
     */
 
     'defaults' => [
-        'supervisor-1' => [
+        /*
+         * Profile refresh workers. Timeout chain (must stay ordered):
+         *   upstream HTTP timeout (UPSTREAM_TIMEOUT) < job $timeout (REFRESH_JOB_TIMEOUT)
+         *   < supervisor timeout (HORIZON_TIMEOUT) < redis retry_after (REDIS_QUEUE_RETRY_AFTER).
+         * Jobs never sleep in a worker: rate-limited work is released back onto the
+         * delayed set, so a noisy account cannot pin worker processes.
+         */
+        'supervisor-refresh' => [
             'connection' => 'redis',
-            'queue' => ['default'],
-            'balance' => 'auto',
+            'queue' => ['refresh', 'default'],
+            /* "false" = fixed pool of maxProcesses workers (used for repeatable local workloads). */
+            'balance' => env('HORIZON_BALANCE', 'auto'),
             'autoScalingStrategy' => 'time',
-            'maxProcesses' => 1,
-            'maxTime' => 0,
-            'maxJobs' => 0,
+            'minProcesses' => (int) env('HORIZON_MIN_PROCESSES', 1),
+            'maxProcesses' => (int) env('HORIZON_MAX_PROCESSES', 4),
+            'maxTime' => 3600,
+            'maxJobs' => 1000,
             'memory' => 128,
-            'tries' => 1,
-            'timeout' => 60,
+            'tries' => 0,
+            'sleep' => 1,
+            'timeout' => (int) env('HORIZON_TIMEOUT', 25),
             'nice' => 0,
         ],
     ],
 
     'environments' => [
         'production' => [
-            'supervisor-1' => [
-                'maxProcesses' => 10,
+            'supervisor-refresh' => [
+                'maxProcesses' => (int) env('HORIZON_MAX_PROCESSES', 20),
                 'balanceMaxShift' => 1,
                 'balanceCooldown' => 3,
             ],
         ],
 
         'local' => [
-            'supervisor-1' => [
-                'maxProcesses' => 3,
+            'supervisor-refresh' => [
+                'maxProcesses' => (int) env('HORIZON_MAX_PROCESSES', 4),
             ],
         ],
     ],

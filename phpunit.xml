@@ -32,5 +32,11 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="SCOUT_DRIVER" value="collection"/>
+        <env name="REFRESH_CHAOS_ENABLED" value="false"/>
+        <env name="FAKE_UPSTREAM_ENABLED" value="false"/>
+        <env name="FANS_API_URL" value="https://upstream.test"/>
+        <env name="FANS_KEY" value="test-default-key"/>
+        <env name="FANS_API_FRESH" value="false"/>
     </php>
 </phpunit>

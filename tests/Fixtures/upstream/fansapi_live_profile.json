@@ -1,0 +1,42 @@
+{
+  "data": {
+    "id": 5140520,
+    "username": "madison420ivy",
+    "name": "Madison Ivy",
+    "about": "Trimmed copy of the live OnlyFansAPI response for madison420ivy (2026-12-18); bio text replaced.",
+    "avatar": "https://public.onlyfans.com/files/v/v3/v30/v302xscgzgb1qijezrvsotwo4dxn00pe1760573833/5140520/avatar.jpg",
+    "header": "https://public.onlyfans.com/files/i/iz/izt/iztyiyvqu9mg54vccnxjjivnkz2cyivm1617484103/header.jpg",
+    "isVerified": true,
+    "joinDate": "2018-11-11T00:00:00+00:00",
+    "location": "CannaBliss",
+    "website": "Www.fleshlight.com/Madisonivy",
+    "postsCount": 184,
+    "photosCount": 723,
+    "videosCount": 209,
+    "audiosCount": 0,
+    "mediasCount": 932,
+    "favoritesCount": 17,
+    "favoritedCount": 617367,
+    "subscribersCount": null,
+    "subscribePrice": 0,
+    "isPerformer": true,
+    "isActive": true,
+    "lastSeen": null
+  },
+  "_meta": {
+    "_credits": {
+      "used": 0,
+      "balance": 100,
+      "note": "Cache HIT. No credits debited"
+    },
+    "_cache": {
+      "is_cached": true,
+      "cached_at": "2026-12-18T08:44:35+00:00",
+      "note": "Add ?fresh=true to the request URL to skip the cache and get a fresh response from OnlyFans"
+    },
+    "_rate_limits": {
+      "limit_minute": 60,
+      "remaining_minute": 59
+    }
+  }
+}

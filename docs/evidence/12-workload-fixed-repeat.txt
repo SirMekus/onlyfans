@@ -1,0 +1,22 @@
+Run v2-20261218-005138: 30 busy + 10 calm profiles, storm 8s, then 4 req/s on wl-busy.
+
++--------------------------------------+-------------------------------------------------------------------------+------------------------+
+| metric (v2) | wl-busy | wl-calm |
++--------------------------------------+-------------------------------------------------------------------------+------------------------+
+| upstream_requests | 37 | 10 |
+| reported_successful_refreshes | 30 | 10 |
+| verified_successful_refreshes | 30 | 10 |
+| attempts_per_verified_refresh | 1.23 | 1 |
+| stored_correct_latest | 30 | 10 |
+| stored_previous_valid_kept | 0 | 0 |
+| stored_likes_zeroed | 0 | 0 |
+| profiles_with_final_failure | 0 | 0 |
+| max_oldest_waiting_age_seconds | 23.8 | 2 |
+| all_refreshes_finished_after_seconds | 24.4 | 2.65 |
+| upstream_responses_by_status | {"200":30,"429":6,"500":1} | {"200":10} |
+| first_attempt_queue_wait_ms | {"p50":13788,"max":23703} | {"p50":694,"max":2042} |
+| successful_refreshes_per_2s | {"6s":2,"8s":4,"10s":2,"12s":4,"14s":3,"16s":3,"18s":4,"20s":4,"22s":4} | {"0s":8,"2s":2} |
+| outcomes | {"rate_limited":6,"server_error":1,"succeeded":30} | {"succeeded":10} |
++--------------------------------------+-------------------------------------------------------------------------+------------------------+
+elapsed 24.4s, max oldest waiting job age 23.8s, duplicate dispatches suppressed 10
+Report: /var/www/onlyfans/storage/app/private/workload/v2-20261218-005138.json

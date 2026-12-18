@@ -1,0 +1,14 @@
+
+   PASS  Tests\Feature\Incident\LegacyHandlerReproductionTest
+  ✓ it reads the new nested format as likes = 0 and calls it a success   1.10s  
+  ✓ it overwrites likes with 0 on a 429 without Retry-After and calls i… 0.08s  
+  ✓ it overwrites likes with 0 on an empty-body 500 and calls it a succ… 0.08s  
+  ✓ it lets an older revision that arrives last overwrite newer data     0.07s  
+  ✓ it calls the upstream again for every duplicate delivery             0.10s  
+  ✓ it parses the new format into a profile with likes 0 and nothing el… 0.07s  
+  ✓ it parses an error body into a profile with likes 0 and no revision  0.03s  
+  ✓ it cannot get a profile without a revision past ProfileStore         0.04s  
+
+  Tests:    8 passed (27 assertions)
+  Duration: 2.00s
+

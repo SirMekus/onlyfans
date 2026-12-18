@@ -1,0 +1,34 @@
+# Live OnlyFansAPI fetch through the app, 2026-12-18T10:55:03Z
+# FANS_API_URL empty (https://app.onlyfansapi.com), FANS_API_FRESH=false (cached responses, 0 credits)
+
+$ php artisan profiles:fetch onlyfans.com/madison420ivy --sync   # second run, same API cache snapshot
+Refresh 93136054-b9df-4790-884e-9f6a988a8527 ran for madison420ivy via account default.
++-------------------+--------------------------+
+| field | value |
++-------------------+--------------------------+
+| outcome | unchanged |
+| http_status | 200 |
+| detail | valid top_level response |
+| likes | 617367 |
+| revision | 1797590982 |
+| last_succeeded_at | 2026-12-18 10:55:05 |
+| last_failure | — |
++-------------------+--------------------------+
+
+# Stored profile
+{
+ "likes": 617367,
+ "revision": 1797590982,
+ "revision_as_time": "2026-12-18T10:49:42+00:00",
+ "upstream_id": 5140520,
+ "name": "Madison Ivy",
+ "posts": 184,
+ "photos": 723,
+ "videos": 209,
+ "next_refresh_at": "2026-12-19 10:55:05",
+ "stored_fields": 89
+}
+
+# Attempts ledger (latest 3)
+unchanged http=200 rev=1797590982 likes=617367 965ms valid top_level response
+succeeded http=200 rev=1797590982 likes=617367 1249ms valid top_level response

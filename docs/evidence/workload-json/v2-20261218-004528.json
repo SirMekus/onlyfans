@@ -1,0 +1,69 @@
+{
+    "run_tag": "v2-20261218-004528",
+    "handler": "v2",
+    "parameters": {
+        "busy_profiles": 30,
+        "calm_profiles": 10,
+        "storm_seconds": 8,
+        "busy_rate_per_sec": 4,
+        "error_ratio": 0.2,
+        "horizon_max_processes": 4,
+        "account_max_concurrency": 2,
+        "max_upstream_attempts": 5
+    },
+    "elapsed_seconds": 54,
+    "duplicate_dispatches_suppressed": 10,
+    "accounts": {
+        "wl-busy": {
+            "profiles": 30,
+            "upstream_requests": 45,
+            "upstream_responses_by_status": {
+                "200": 30,
+                "429": 14,
+                "500": 1
+            },
+            "reported_successful_refreshes": 30,
+            "verified_successful_refreshes": 30,
+            "attempts_per_verified_refresh": 1.5,
+            "outcomes": {
+                "rate_limited": 14,
+                "server_error": 1,
+                "succeeded": 30
+            },
+            "stored_correct_latest": 30,
+            "stored_previous_valid_kept": 0,
+            "stored_likes_zeroed": 0,
+            "profiles_with_final_failure": 0,
+            "max_oldest_waiting_age_seconds": 53.9,
+            "all_refreshes_finished_after_seconds": 53.95,
+            "first_attempt_queue_wait_ms": {
+                "p50": 23958,
+                "max": 49950
+            }
+        },
+        "wl-calm": {
+            "profiles": 10,
+            "upstream_requests": 10,
+            "upstream_responses_by_status": {
+                "200": 10
+            },
+            "reported_successful_refreshes": 10,
+            "verified_successful_refreshes": 10,
+            "attempts_per_verified_refresh": 1,
+            "outcomes": {
+                "succeeded": 10
+            },
+            "stored_correct_latest": 10,
+            "stored_previous_valid_kept": 0,
+            "stored_likes_zeroed": 0,
+            "profiles_with_final_failure": 0,
+            "max_oldest_waiting_age_seconds": 9,
+            "all_refreshes_finished_after_seconds": 9.09,
+            "first_attempt_queue_wait_ms": {
+                "p50": 4555,
+                "max": 8095
+            }
+        }
+    },
+    "max_oldest_waiting_job_age_seconds": 53.9
+}

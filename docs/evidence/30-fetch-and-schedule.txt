@@ -1,0 +1,33 @@
+## 1. upstream serves the OLD format: likes 120000, revision 10
+Refresh abe85ce3-86a8-44b3-bcba-646120a2a735 ran for madison420ivy via account default.
++-------------------+--------------------------+
+| field | value |
++-------------------+--------------------------+
+| outcome | succeeded |
+| http_status | 200 |
+| detail | valid top_level response |
+| likes | 120000 |
+| revision | 10 |
+| last_succeeded_at | 2026-12-18 00:55:03 |
+| last_failure | — |
++-------------------+--------------------------+
+
+## 2. upstream rate-limits the account for 15s (429 without Retry-After, 30% empty 500s) and switches to the NEW format
+Refresh 9355937d-d368-4d8c-8ee2-301ee1b2b457 queued for madison420ivy via account default.
+  (queued on Horizon; 4s later, still rate limited:)
+ stored: likes=120000 rev=10 last_succeeded_at=2026-12-18 00:55:03 last_attempted_at=2026-12-18 00:55:07 pending=yes next_refresh_at=2026-12-19 00:55:03
+ ledger: 00:55:03 refresh=abe85ce3 attempt=1 succeeded http=200 likes=120000 rev=10 (valid top_level response)
+ ledger: 00:55:05 refresh=9355937d attempt=1 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
+ ledger: 00:55:07 refresh=9355937d attempt=2 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
+
+## 3. after the rate limit clears
+ stored: likes=121000 rev=11 last_succeeded_at=2026-12-18 00:55:21 last_attempted_at=2026-12-18 00:55:21 pending=no next_refresh_at=2026-12-19 00:55:21
+ ledger: 00:55:03 refresh=abe85ce3 attempt=1 succeeded http=200 likes=120000 rev=10 (valid top_level response)
+ ledger: 00:55:05 refresh=9355937d attempt=1 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
+ ledger: 00:55:07 refresh=9355937d attempt=2 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
+ ledger: 00:55:11 refresh=9355937d attempt=3 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
+ ledger: 00:55:21 refresh=9355937d attempt=4 succeeded http=200 likes=121000 rev=11 (valid nested_profile response)
+
+## 4. scheduler: make the 10 wl-calm profiles due, then run the scheduler twice
+Queued 10 refresh(es).
+Queued 0 refresh(es).

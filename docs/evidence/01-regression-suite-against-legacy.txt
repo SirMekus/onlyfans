@@ -1,0 +1,196 @@
+
+   FAIL  Tests\Feature\ProfileRefreshRegressionTest
+  ⨯ response format → it accepts the new nested format (profile.likes)   0.57s  
+  ✓ response format → it still accepts the old top-level format          0.03s  
+  ⨯ response format → it treats a missing likes field as invalid, not a… 0.04s  
+  ✓ response format → it stores an explicit numeric zero                 0.06s  
+  ⨯ response format → it rejects negative and non-numeric likes with ('… 0.06s  
+  ⨯ response format → it rejects negative and non-numeric likes with ('… 0.07s  
+  ⨯ response format → it rejects negative and non-numeric likes with ('… 0.06s  
+  ⨯ failed requests → it keeps the last valid profile on 429 without Re… 0.04s  
+  ⨯ failed requests → it keeps the last valid profile on a 500 with an…  0.04s  
+  ⨯ failed requests → it keeps the last valid profile on a timeout       0.03s  
+  ⨯ ordering and duplicates → it does not let an older revision that ar… 0.04s  
+  ⨯ ordering and duplicates → it processes a duplicate delivery of the…  0.04s  
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `response format` →…    
+  Failed asserting that 0 is identical to 121000.
+
+  at tests/Feature/ProfileRefreshRegressionTest.php:33
+     29▕         Http::fake(['upstream.test/*' => Http::response(upstreamFixture('new_format_rev11'))]);
+     30▕ 
+     31▕         runRefresh($this->profile);
+     32▕ 
+  ➜  33▕         expect($this->profile->likes)->toBe(121000)
+     34▕             ->and($this->profile->revision)->toBe(11)
+     35▕             ->and($this->profile->last_succeeded_at->gt($this->lastSuccess))->toBeTrue();
+     36▕     });
+     37▕
+
+  1   tests/Feature/ProfileRefreshRegressionTest.php:33
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `response format` →…    
+  Failed asserting that 0 is identical to 120000.
+
+  at tests/Feature/ProfileRefreshRegressionTest.php:21
+     17▕ });
+     18▕ 
+     19▕ function expectLastValidProfileKept(Profile $profile, $lastSuccess): void
+     20▕ {
+  ➜  21▕     expect($profile->likes)->toBe(120000)
+     22▕         ->and($profile->revision)->toBe(10)
+     23▕         ->and($profile->data['likes'])->toBe(120000)
+     24▕         ->and($profile->last_succeeded_at->equalTo($lastSuccess))->toBeTrue('a failed attempt was counted as a successful refresh');
+     25▕ }
+
+  1   tests/Feature/ProfileRefreshRegressionTest.php:21
+  2   tests/Feature/ProfileRefreshRegressionTest.php:52
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `response format` →…    
+  Failed asserting that 0 is identical to 120000.
+
+  at tests/Feature/ProfileRefreshRegressionTest.php:21
+     17▕ });
+     18▕ 
+     19▕ function expectLastValidProfileKept(Profile $profile, $lastSuccess): void
+     20▕ {
+  ➜  21▕     expect($profile->likes)->toBe(120000)
+     22▕         ->and($profile->revision)->toBe(10)
+     23▕         ->and($profile->data['likes'])->toBe(120000)
+     24▕         ->and($profile->last_succeeded_at->equalTo($lastSuccess))->toBeTrue('a failed attempt was counted as a successful refresh');
+     25▕ }
+
+  1   tests/Feature/ProfileRefreshRegressionTest.php:21
+  2   tests/Feature/ProfileRefreshRegressionTest.php:69
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `response format` →…    
+  Failed asserting that 0 is identical to 120000.
+
+  at tests/Feature/ProfileRefreshRegressionTest.php:21
+     17▕ });
+     18▕ 
+     19▕ function expectLastValidProfileKept(Profile $profile, $lastSuccess): void
+     20▕ {
+  ➜  21▕     expect($profile->likes)->toBe(120000)
+     22▕         ->and($profile->revision)->toBe(10)
+     23▕         ->and($profile->data['likes'])->toBe(120000)
+     24▕         ->and($profile->last_succeeded_at->equalTo($lastSuccess))->toBeTrue('a failed attempt was counted as a successful refresh');
+     25▕ }
+
+  1   tests/Feature/ProfileRefreshRegressionTest.php:21
+  2   tests/Feature/ProfileRefreshRegressionTest.php:69
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `response format` →…    
+  Failed asserting that 0 is identical to 120000.
+
+  at tests/Feature/ProfileRefreshRegressionTest.php:21
+     17▕ });
+     18▕ 
+     19▕ function expectLastValidProfileKept(Profile $profile, $lastSuccess): void
+     20▕ {
+  ➜  21▕     expect($profile->likes)->toBe(120000)
+     22▕         ->and($profile->revision)->toBe(10)
+     23▕         ->and($profile->data['likes'])->toBe(120000)
+     24▕         ->and($profile->last_succeeded_at->equalTo($lastSuccess))->toBeTrue('a failed attempt was counted as a successful refresh');
+     25▕ }
+
+  1   tests/Feature/ProfileRefreshRegressionTest.php:21
+  2   tests/Feature/ProfileRefreshRegressionTest.php:69
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `failed requests` →…    
+  Failed asserting that 0 is identical to 120000.
+
+  at tests/Feature/ProfileRefreshRegressionTest.php:21
+     17▕ });
+     18▕ 
+     19▕ function expectLastValidProfileKept(Profile $profile, $lastSuccess): void
+     20▕ {
+  ➜  21▕     expect($profile->likes)->toBe(120000)
+     22▕         ->and($profile->revision)->toBe(10)
+     23▕         ->and($profile->data['likes'])->toBe(120000)
+     24▕         ->and($profile->last_succeeded_at->equalTo($lastSuccess))->toBeTrue('a failed attempt was counted as a successful refresh');
+     25▕ }
+
+  1   tests/Feature/ProfileRefreshRegressionTest.php:21
+  2   tests/Feature/ProfileRefreshRegressionTest.php:79
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `failed requests` →…    
+  Failed asserting that 0 is identical to 120000.
+
+  at tests/Feature/ProfileRefreshRegressionTest.php:21
+     17▕ });
+     18▕ 
+     19▕ function expectLastValidProfileKept(Profile $profile, $lastSuccess): void
+     20▕ {
+  ➜  21▕     expect($profile->likes)->toBe(120000)
+     22▕         ->and($profile->revision)->toBe(10)
+     23▕         ->and($profile->data['likes'])->toBe(120000)
+     24▕         ->and($profile->last_succeeded_at->equalTo($lastSuccess))->toBeTrue('a failed attempt was counted as a successful refresh');
+     25▕ }
+
+  1   tests/Feature/ProfileRefreshRegressionTest.php:21
+  2   tests/Feature/ProfileRefreshRegressionTest.php:87
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `failed requests` →…    
+  Failed asserting that 0 is identical to 120000.
+
+  at tests/Feature/ProfileRefreshRegressionTest.php:21
+     17▕ });
+     18▕ 
+     19▕ function expectLastValidProfileKept(Profile $profile, $lastSuccess): void
+     20▕ {
+  ➜  21▕     expect($profile->likes)->toBe(120000)
+     22▕         ->and($profile->revision)->toBe(10)
+     23▕         ->and($profile->data['likes'])->toBe(120000)
+     24▕         ->and($profile->last_succeeded_at->equalTo($lastSuccess))->toBeTrue('a failed attempt was counted as a successful refresh');
+     25▕ }
+
+  1   tests/Feature/ProfileRefreshRegressionTest.php:21
+  2   tests/Feature/ProfileRefreshRegressionTest.php:95
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `ordering and duplic…   
+  Failed asserting that 120000 is identical to 121000.
+
+  at tests/Feature/ProfileRefreshRegressionTest.php:108
+    104▕ 
+    105▕         runRefresh($this->profile);
+    106▕         runRefresh($this->profile);
+    107▕ 
+  ➜ 108▕         expect($this->profile->likes)->toBe(121000)->and($this->profile->revision)->toBe(11);
+    109▕     });
+    110▕ 
+    111▕     it('processes a duplicate delivery of the same refresh only once', function () {
+    112▕         Http::fake(['upstream.test/*' => Http::response(upstreamFixture('new_format_rev11'))]);
+
+  1   tests/Feature/ProfileRefreshRegressionTest.php:108
+
+  ────────────────────────────────────────────────────────────────────────────  
+   FAILED  Tests\Feature\ProfileRefreshRegressionTest > `ordering and duplic…   
+  Failed asserting that actual size 2 matches expected size 1.
+
+  at vendor/laravel/framework/src/Illuminate/Http/Client/Factory.php:562
+    558▕      * @return void
+    559▕      */
+    560▕     public function assertSentCount($count)
+    561▕     {
+  ➜ 562▕         PHPUnit::assertCount($count, $this->recorded);
+    563▕     }
+    564▕ 
+    565▕     /**
+    566▕      * Assert that every created response sequence is empty.
+
+      [2m+2 vendor frames [22m
+  3   tests/Feature/ProfileRefreshRegressionTest.php:117
+
+
+  Tests:    10 failed, 2 passed (14 assertions)
+  Duration: 1.32s
+
