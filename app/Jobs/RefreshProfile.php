@@ -94,26 +94,25 @@ class RefreshProfile implements ShouldQueue
             'job_uuid' => $this->jobUuid(),
             'queue_attempt' => $this->attempts(),
         ]);
-        $log = Log::channel('refresh');
 
         $previousAttempts = $ledger->upstreamAttempts($this->refreshId);
         if ($ledger->isFinished($this->refreshId) || $previousAttempts >= (int) config('refresh.max_upstream_attempts')) {
             $ledger->record($profile, $this->refreshId, self::HANDLER, AttemptOutcome::DuplicateSkipped, $this->meta(['message' => 'refresh already finished']));
-            $log->warning('refresh.duplicate_skipped');
+            Log::warning('refresh.duplicate_skipped');
 
             return;
         }
 
         if (($cooldown = $gate->cooldownRemaining($account)) > 0) {
             $delay = $cooldown + random_int(0, 3);
-            $log->info('refresh.deferred.account_cooldown', ['delay_s' => $delay]);
+            Log::info('refresh.deferred.account_cooldown', ['delay_s' => $delay]);
             $this->release($delay);
 
             return;
         }
 
         if (($wait = $gate->throttle($account)) > 0) {
-            $log->debug('refresh.deferred.account_paced', ['delay_s' => $wait]);
+            Log::debug('refresh.deferred.account_paced', ['delay_s' => $wait]);
             $this->release($wait);
 
             return;
@@ -121,7 +120,7 @@ class RefreshProfile implements ShouldQueue
 
         $slot = $gate->acquireSlot($account);
         if ($slot === null) {
-            $log->debug('refresh.deferred.account_busy', ['delay_s' => 1]);
+            Log::debug('refresh.deferred.account_busy', ['delay_s' => 1]);
             $this->release(1);
 
             return;
@@ -171,7 +170,7 @@ class RefreshProfile implements ShouldQueue
                 $store->failed($profile, $outcome, $classification->message, $classification->httpStatus);
             }
             $store->finish($profile, $this->refreshId);
-            $log->log($outcome->isSuccessfulRefresh() || $outcome === AttemptOutcome::StaleIgnored ? 'info' : 'warning', 'refresh.finished', $context);
+            Log::log($outcome->isSuccessfulRefresh() || $outcome === AttemptOutcome::StaleIgnored ? 'info' : 'warning', 'refresh.finished', $context);
 
             return;
         }
@@ -181,7 +180,7 @@ class RefreshProfile implements ShouldQueue
         if ($attempt >= (int) config('refresh.max_upstream_attempts')) {
             $store->failed($profile, $outcome, "gave up after {$attempt} attempts: {$classification->message}", $classification->httpStatus);
             $store->finish($profile, $this->refreshId);
-            $log->error('refresh.finished.retries_exhausted', $context);
+            Log::error('refresh.finished.retries_exhausted', $context);
 
             return;
         }
@@ -190,7 +189,7 @@ class RefreshProfile implements ShouldQueue
             ? $gate->rateLimited($account, $classification->retryAfterSeconds) + random_int(0, 2)
             : Backoff::fullJitter($attempt, (float) config('refresh.backoff.base_seconds'), (float) config('refresh.backoff.cap_seconds'));
 
-        $log->warning('refresh.retry_scheduled', $context + ['delay_s' => $delay]);
+        Log::warning('refresh.retry_scheduled', $context + ['delay_s' => $delay]);
         $this->release($delay);
     }
 
@@ -209,7 +208,7 @@ class RefreshProfile implements ShouldQueue
         $store->failed($profile, AttemptOutcome::Timeout, 'job failed: '.($exception?->getMessage() ?? 'unknown'), null);
         $store->finish($profile, $this->refreshId);
 
-        Log::channel('refresh')->error('refresh.job_failed', [
+        Log::error('refresh.job_failed', [
             'profile_id' => $this->profileId,
             'refresh_id' => $this->refreshId,
             'exception' => $exception ? $exception::class : null,
@@ -249,7 +248,7 @@ class RefreshProfile implements ShouldQueue
         }
 
         if (Cache::pull("chaos:crash-after-write:{$profile->getKey()}")) {
-            Log::channel('refresh')->critical('chaos.killing_worker_after_write', ['pid' => getmypid()]);
+            Log::critical('chaos.killing_worker_after_write', ['pid' => getmypid()]);
             posix_kill(getmypid(), SIGKILL);
         }
     }

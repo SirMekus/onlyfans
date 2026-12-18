@@ -96,7 +96,7 @@ class LegacyRefreshProfile implements ShouldQueue
         Profile::query()->whereKey($profile->getKey())->where('pending_refresh_id', $this->refreshId)
             ->update(['pending_refresh_id' => null, 'refresh_queued_at' => null]);
 
-        Log::channel('refresh')->info('legacy.refresh.completed', [
+        Log::info('legacy.refresh.completed', [
             'profile_id' => $profile->getKey(),
             'account_id' => $profile->account_id,
             'http_status' => $response->status(),

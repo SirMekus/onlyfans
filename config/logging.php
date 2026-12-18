@@ -1,7 +1,6 @@
 <?php
 
 use App\Support\RedactSecrets;
-use Monolog\Formatter\JsonFormatter;
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;
 use Monolog\Handler\SyslogUdpHandler;
@@ -54,21 +53,6 @@ return [
 
     'channels' => [
 
-        /*
-        | One JSON object per line. Laravel Context (account_id, profile_id, refresh_id,
-        | job_uuid, upstream_attempt) is attached to every record by the refresh job,
-        | so `grep '"refresh_id":"<id>"' storage/logs/refresh-*.log` follows one refresh.
-        */
-        'refresh' => [
-            'driver' => 'daily',
-            'path' => storage_path('logs/refresh.log'),
-            'level' => env('REFRESH_LOG_LEVEL', 'info'),
-            'days' => 7,
-            'formatter' => JsonFormatter::class,
-            'tap' => [RedactSecrets::class],
-            'replace_placeholders' => true,
-        ],
-
         'stack' => [
             'driver' => 'stack',
             'channels' => explode(',', (string) env('LOG_STACK', 'single')),
@@ -87,6 +71,7 @@ return [
             'path' => storage_path('logs/laravel.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'max_files' => env('LOG_DAILY_DAYS', 14),
+            'tap' => [RedactSecrets::class],
             'replace_placeholders' => true,
         ],
 

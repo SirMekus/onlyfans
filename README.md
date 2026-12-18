@@ -42,7 +42,7 @@ php artisan schedule:work                                # optional: runs profil
 | `php artisan test` | 93 tests. |
 | `REFRESH_HANDLER=legacy php artisan test tests/Feature/ProfileRefreshRegressionTest.php` | The regression suite run against the original handler, so it fails. |
 
-UI: `/` lists profiles with Scout search; `/profiles/{username}` shows the stored data and the attempt ledger.
+UI: `/` lists profiles with Scout search; `/profiles/{username}` shows the stored data and the attempt ledger. The **Logs** link in the nav opens the log viewer (`/log-viewer`, opcodesio/log-viewer) on the daily application logs.
 
 ### Live retrieval (OnlyFansAPI)
 
@@ -245,15 +245,15 @@ How to read it:
 
 ## 6. Observability
 
-- **Log channel.** `storage/logs/refresh-YYYY-MM-DD.log` gets one JSON line per event: `refresh.dispatched`, `refresh.deferred.account_cooldown`, `refresh.retry_scheduled`, `refresh.finished`, `refresh.finished.retries_exhausted`, `refresh.duplicate_skipped` and `refresh.job_failed`.
+- **Logs.** The default `daily` channel writes `storage/logs/laravel-YYYY-MM-DD.log` (14 days kept) in Laravel's standard format, one line per event: `refresh.dispatched`, `refresh.deferred.account_cooldown`, `refresh.retry_scheduled`, `refresh.finished`, `refresh.finished.retries_exhausted`, `refresh.duplicate_skipped` and `refresh.job_failed`.
 - **Correlation.** Laravel `Context` attaches `account_id`, `profile_id`, `refresh_id`, `job_uuid`, `queue_attempt` and `upstream_attempt` to every line. To follow one refresh:
-  `grep '"refresh_id":"<id>"' storage/logs/refresh-*.log`
-  The crash evidence includes such a trail.
+  `grep '"refresh_id":"<id>"' storage/logs/laravel-*.log`, or search for the id in the log viewer (`/log-viewer`).
+  The crash evidence includes such a trail (recorded before the switch from a separate JSON `refresh` log to the daily log, so its lines are JSON).
 - **Secrets.**
   - Account credentials (the OnlyFansAPI key) use the `encrypted:array` cast and are `$hidden`. The default key comes from `FANS_KEY`.
   - The key is attached as a Bearer token only inside the `OnlyFans` repository and is never logged.
   - The `RedactSecrets` log tap masks authorization/api_key/cookie/token/sign/x-bc/session keys as a second line of defence.
-  - A test asserts that the API key is sent upstream but never appears in the log.
+  - A test asserts that the API key is sent upstream but is never passed to the logger.
 - **Metrics.**
   - `refresh_attempts` holds outcomes, attempts per refresh and queue wait.
   - Horizon covers throughput and wait times; `horizon:snapshot` is scheduled every 5 minutes.

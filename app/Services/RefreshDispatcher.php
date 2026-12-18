@@ -29,7 +29,7 @@ class RefreshDispatcher
             ->update(['pending_refresh_id' => $refreshId, 'refresh_queued_at' => now()]);
 
         if ($claimed !== 1) {
-            Log::channel('refresh')->debug('refresh.dispatch.skipped_pending', [
+            Log::debug('refresh.dispatch.skipped_pending', [
                 'profile_id' => $profile->getKey(),
                 'account_id' => $profile->account_id,
             ]);
@@ -55,7 +55,7 @@ class RefreshDispatcher
 
         dispatch($job->onQueue(config('refresh.queue')));
 
-        Log::channel('refresh')->info('refresh.dispatched', [
+        Log::info('refresh.dispatched', [
             'profile_id' => $profile->getKey(),
             'account_id' => $profile->account_id,
             'refresh_id' => $refreshId,

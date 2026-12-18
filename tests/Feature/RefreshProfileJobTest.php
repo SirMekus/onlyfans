@@ -5,8 +5,11 @@ use App\Models\Account;
 use App\Models\Profile;
 use App\Models\RefreshAttempt;
 use App\Services\AccountGate;
+use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 beforeEach(function () {
     $this->account = Account::factory()->create(['max_concurrency' => 2]);
@@ -136,15 +139,16 @@ it('clears the pending marker when the worker gives up on the job', function () 
 it('sends the account API key as a Bearer token and never logs it', function () {
     $this->account->update(['credentials' => ['api_key' => 'ofapi_super-secret-key']]);
     Http::fake(['upstream.test/*' => Http::response('', 500)]);
-    $logFile = storage_path('logs/refresh-'.now()->format('Y-m-d').'.log');
-    $before = file_exists($logFile) ? filesize($logFile) : 0;
+    $logged = [];
+    Log::listen(function (MessageLogged $event) use (&$logged): void {
+        $logged[] = $event->message.' '.json_encode($event->context + Context::all());
+    });
 
     runRefresh($this->profile);
 
     Http::assertSent(fn ($request) => $request->header('Authorization') === ['Bearer ofapi_super-secret-key']
         && $request->url() === 'https://upstream.test/api/profiles/madison420ivy');
-    $written = file_exists($logFile) ? (string) file_get_contents($logFile, offset: $before) : '';
-    expect($written)->toContain('refresh.retry_scheduled')->not->toContain('super-secret-key');
+    expect(implode("\n", $logged))->toContain('refresh.retry_scheduled')->not->toContain('super-secret-key');
     expect(Cache::get('account-gate:'.$this->account->id.':cooldown_until'))->toBeNull();
 });
 
