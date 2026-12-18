@@ -6,7 +6,7 @@ return [
     | OnlyFansAPI (https://docs.onlyfansapi.com). Point FANS_API_URL at
     | http://127.0.0.1:8081/_upstream to use the local fake upstream instead.
     */
-    'base_url' => env('FANS_API_URL') ?: 'https://app.onlyfansapi.com',
+    'base_url' => env('FANS_API_URL') ?: 'https://api.fansapi.com',
 
     'profile_path' => env('FANS_API_PROFILE_PATH', '/api/profiles/{username}'),
 

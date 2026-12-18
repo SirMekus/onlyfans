@@ -20,7 +20,7 @@ composer install
 cp .env.example .env && php artisan key:generate
 touch database/database.sqlite && php artisan migrate
 # .env: REDIS_HOST / REDIS_PORT / REDIS_PASSWORD for your Redis
-# .env: FANS_KEY=<your OnlyFansAPI key>   (FANS_API_URL empty = https://app.onlyfansapi.com)
+# .env: FANS_KEY=<your OnlyFansAPI key>   (FANS_API_URL empty = https://api.fansapi.com)
 ```
 
 The workload and crash demos run against the local fake upstream, not the paid API. For those, start `serve` and `horizon` with `FANS_API_URL=http://127.0.0.1:8081/_upstream` (in `.env` or exported in both terminals).
@@ -46,7 +46,7 @@ UI: `/` lists profiles with Scout search; `/profiles/{username}` shows the store
 
 ### Live retrieval (OnlyFansAPI)
 
-[`App\Repositories\OnlyFans`](app/Repositories/OnlyFans.php) calls `GET https://app.onlyfansapi.com/api/profiles/{username}` with `Authorization: Bearer <key>`. The key is the account's own `credentials.api_key`, or `FANS_KEY` for accounts without one. An "account" here is one API key. OnlyFansAPI rate limits are shared by all keys of a team (section 9), so the per-account isolation in section 4 is only real upstream when each account's key belongs to a different team.
+[`App\Repositories\OnlyFans`](app/Repositories/OnlyFans.php) calls `GET https://api.fansapi.com/api/profiles/{username}` with `Authorization: Bearer <key>`. The key is the account's own `credentials.api_key`, or `FANS_KEY` for accounts without one. An "account" here is one API key. OnlyFansAPI rate limits are shared by all keys of a team (section 9), so the per-account isolation in section 4 is only real upstream when each account's key belongs to a different team.
 
 What the client and parser do with the real response:
 - **Envelope.** The body is `{"data": {...profile...}, "_meta": {...}}`. The parser unwraps `data`; `favoritedCount` is the likes counter. The full `data` object is stored; `_meta` is not.

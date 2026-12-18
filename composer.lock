@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6ae030b432cc2bf2871e06d4011e847b",
+    "content-hash": "3630103bc15b4618092f10dbf69093d0",
     "packages": [
         {
             "name": "brick/math",
@@ -3623,6 +3623,69 @@
                 "source": "https://github.com/ramsey/uuid/tree/4.10.0"
             },
             "time": "2026-11-14T23:23:20+00:00"
+        },
+        {
+            "name": "sirmekus/ozioma",
+            "version": "1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/SirMekus/ozioma.git",
+                "reference": "487f2b2e4d65b7b24d1b370468bb7f40002118b3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/SirMekus/ozioma/zipball/487f2b2e4d65b7b24d1b370468bb7f40002118b3",
+                "reference": "487f2b2e4d65b7b24d1b370468bb7f40002118b3",
+                "shasum": ""
+            },
+            "require": {
+                "guzzlehttp/guzzle": "^7.8 || ^8.0",
+                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/log": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Emmy\\Ozioma\\Provider\\OziomaServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Emmy\\Ozioma\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "SirMekus (Emmy Boy)",
+                    "email": "mekus600@gmail.com"
+                }
+            ],
+            "description": "Ozioma (Igbo for \"good news\" or \"message\") logs the outgoing HTTP requests your Laravel application makes with the Http client, but only to the URLs you allow, masking sensitive headers and body fields before anything is written.",
+            "keywords": [
+                "Guzzle",
+                "http",
+                "laravel",
+                "logging",
+                "middleware",
+                "ozioma"
+            ],
+            "support": {
+                "issues": "https://github.com/SirMekus/ozioma/issues",
+                "source": "https://github.com/SirMekus/ozioma/tree/1.0.1"
+            },
+            "time": "2026-12-10T02:09:30+00:00"
         },
         {
             "name": "symfony/clock",
