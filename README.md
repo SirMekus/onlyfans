@@ -42,7 +42,7 @@ php artisan schedule:work                                # optional: runs profil
 | `php artisan test` | 93 tests. |
 | `REFRESH_HANDLER=legacy php artisan test tests/Feature/ProfileRefreshRegressionTest.php` | The regression suite run against the original handler, so it fails. |
 
-UI: `/` lists profiles with Scout search; `/profiles/{username}` shows the stored data and the attempt ledger. The **Logs** link in the nav opens the log viewer (`/log-viewer`, opcodesio/log-viewer) on the daily application logs.
+UI: `/` lists profiles with Scout search; `/profiles/{username}` shows the stored data and the attempt ledger. The **Logs** link in the nav opens the log viewer (`/log-viewer`, opcodesio/log-viewer) on the daily application logs. **Commands** opens an artisan console (`/iwu`, sirmekus/iwu); like Horizon and the log viewer it is open only in the `local` environment, since the app has no logins.
 
 ### Live retrieval (OnlyFansAPI)
 

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3630103bc15b4618092f10dbf69093d0",
+    "content-hash": "bb327b54ae86e38ee195fa5c79556345",
     "packages": [
         {
             "name": "brick/math",
@@ -3623,6 +3623,73 @@
                 "source": "https://github.com/ramsey/uuid/tree/4.10.0"
             },
             "time": "2026-11-14T23:23:20+00:00"
+        },
+        {
+            "name": "sirmekus/iwu",
+            "version": "1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/SirMekus/iwu.git",
+                "reference": "d42680c95d2a6a18a226b1703c8906282b3ad445"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/SirMekus/iwu/zipball/d42680c95d2a6a18a226b1703c8906282b3ad445",
+                "reference": "d42680c95d2a6a18a226b1703c8906282b3ad445",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/console": "^11.0|^12.0|^13.0",
+                "illuminate/database": "^11.0|^12.0|^13.0",
+                "illuminate/http": "^11.0|^12.0|^13.0",
+                "illuminate/routing": "^11.0|^12.0|^13.0",
+                "illuminate/support": "^11.0|^12.0|^13.0",
+                "illuminate/view": "^11.0|^12.0|^13.0",
+                "php": "^8.2",
+                "symfony/console": "^7.0|^8.0"
+            },
+            "require-dev": {
+                "orchestra/testbench": "^9.0|^10.0|^11.0",
+                "phpunit/phpunit": "^11.0|^12.0"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Emmy\\Iwu\\Provider\\IwuServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Emmy\\Iwu\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "SirMekus (Emmy Boy)",
+                    "email": "mekus600@gmail.com"
+                }
+            ],
+            "description": "Iwu (Igbo for \"order\") adds an admin page to your Laravel application for running artisan commands, both one-click presets and typed commands, on hosts with no shell access. Dangerous commands are refused and every run is recorded.",
+            "keywords": [
+                "admin",
+                "artisan",
+                "commands",
+                "console",
+                "iwu",
+                "laravel",
+                "shared-hosting"
+            ],
+            "support": {
+                "issues": "https://github.com/SirMekus/iwu/issues",
+                "source": "https://github.com/SirMekus/iwu/tree/1.0.1"
+            },
+            "time": "2026-12-10T13:10:41+00:00"
         },
         {
             "name": "sirmekus/ozioma",

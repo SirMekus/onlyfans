@@ -19,6 +19,9 @@
     @if (Route::has('log-viewer.index'))
         <a href="{{ route('log-viewer.index') }}">Logs</a>
     @endif
+    @if (Route::has('iwu.index'))
+        <a href="{{ route('iwu.index') }}">Commands</a>
+    @endif
 </nav>
 @yield('content')
 </body>

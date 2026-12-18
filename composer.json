@@ -15,6 +15,7 @@
         "laravel/scout": "^11.11",
         "laravel/tinker": "^3.0",
         "opcodesio/log-viewer": "^3.24",
+        "sirmekus/iwu": "^1.0",
         "sirmekus/ozioma": "^1.0"
     },
     "require-dev": {
