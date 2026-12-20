@@ -9,14 +9,20 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
-#[Signature('profiles:fetch {username : e.g. madison420ivy or onlyfans.com/madison420ivy} {--account=default : account (upstream session) to fetch through} {--sync : run the refresh in this process instead of queueing it}')]
+#[Signature('profiles:fetch {username : e.g. madison420ivy or onlyfans.com/madison420ivy} {--account=default : name of an existing account (API key) to fetch through} {--sync : run the refresh in this process instead of queueing it}')]
 #[Description('Register a profile (idempotently) and queue a refresh for it')]
 class FetchProfile extends Command
 {
     public function handle(ProfileRegistry $registry, RefreshDispatcher $dispatcher): int
     {
         $username = basename(rtrim((string) $this->argument('username'), '/'));
-        $account = Account::query()->firstOrCreate(['name' => (string) $this->option('account')]);
+        $account = Account::query()->firstWhere('name', (string) $this->option('account'));
+        if ($account === null) {
+            $this->error("Account \"{$this->option('account')}\" does not exist. Set its key in .env and run: php artisan db:seed");
+
+            return self::FAILURE;
+        }
+
         $profile = $registry->register($account, $username);
 
         if ($this->option('sync')) {

@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Data\FetchResult;
+use App\Exceptions\MissingApiKey;
 use App\Models\Account;
 use GuzzleHttp\Exception\TransferException;
 use Illuminate\Http\Client\ConnectionException;
@@ -31,8 +32,8 @@ class OnlyFans
                         throw new RuntimeException('Upstream response exceeds max_response_bytes');
                     }
                 }])
-                ->get($path, config('upstream.fresh') ? ['fresh' => 'true'] : []);
-        } catch (ConnectionException|TransferException $exception) {
+                ->get($path, config('services.fans.fresh') ? ['fresh' => 'true'] : []);
+        } catch (ConnectionException|TransferException|MissingApiKey $exception) {
             return new FetchResult(
                 status: null,
                 body: '',
@@ -57,25 +58,27 @@ class OnlyFans
 
     public function profilePath(string $username): string
     {
-        return str_replace('{username}', rawurlencode($username), (string) config('upstream.profile_path'));
+        return str_replace('{username}', rawurlencode($username), (string) config('services.fans.profile_path'));
     }
 
     /**
-     * Base request for an account. An account is one API key: its own
-     * (credentials.api_key) or the default FANS_KEY. OnlyFansAPI rate limits are
-     * shared by every key of a team. The key is attached here and nowhere else,
-     * so it never reaches logs or the attempts ledger.
+     * Base request for an account, using that account's own API key and no other.
+     * OnlyFansAPI rate limits are shared by every key of a team. The key is attached
+     * here and nowhere else, so it never reaches logs or the attempts ledger.
+     *
+     * @throws MissingApiKey
      */
     public function request(Account $account): PendingRequest
     {
-        $apiKey = $account->credentials['api_key'] ?? config('upstream.api_key');
+        if (blank($account->api_key)) {
+            throw new MissingApiKey("Account \"{$account->name}\" has no API key.");
+        }
 
-        $request = Http::baseUrl((string) config('upstream.base_url'))
+        return Http::baseUrl((string) config('services.fans.base_url'))
             ->acceptJson()
-            ->timeout((float) config('upstream.timeout'))
-            ->connectTimeout((float) config('upstream.connect_timeout'));
-
-        return is_string($apiKey) && $apiKey !== '' ? $request->withToken($apiKey) : $request;
+            ->timeout((float) config('services.fans.timeout'))
+            ->connectTimeout((float) config('services.fans.connect_timeout'))
+            ->withToken($account->api_key);
     }
 
     private function elapsedMs(int|float $startedAt): int
@@ -88,6 +91,7 @@ class OnlyFans
         $message = $exception->getMessage();
 
         return match (true) {
+            $exception instanceof MissingApiKey => 'missing_api_key',
             str_contains($message, 'max_response_bytes') => 'response_too_large',
             str_contains($message, 'timed out'), str_contains($message, 'cURL error 28') => 'timeout',
             default => 'connection_error',

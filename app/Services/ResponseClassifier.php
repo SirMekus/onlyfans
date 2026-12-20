@@ -23,9 +23,11 @@ class ResponseClassifier
     public function classify(FetchResult $result, string $username): Classification
     {
         if ($result->transportError !== null) {
-            return $result->transportError === 'response_too_large'
-                ? new Classification(AttemptOutcome::InvalidResponse, null, 'response too large')
-                : new Classification(AttemptOutcome::Timeout, null, $result->transportError);
+            return match ($result->transportError) {
+                'response_too_large' => new Classification(AttemptOutcome::InvalidResponse, null, 'response too large'),
+                'missing_api_key' => new Classification(AttemptOutcome::PermanentFailure, null, 'account has no API key'),
+                default => new Classification(AttemptOutcome::Timeout, null, $result->transportError),
+            };
         }
 
         $status = (int) $result->status;

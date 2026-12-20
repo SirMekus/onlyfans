@@ -126,9 +126,9 @@ class RunWorkload extends Command
             return false;
         }
         try {
-            Http::timeout(3)->get(rtrim((string) config('upstream.base_url'), '/').'/api/profiles/__preflight');
+            Http::timeout(3)->get(rtrim((string) config('services.fans.base_url'), '/').'/api/profiles/__preflight');
         } catch (Throwable) {
-            $this->error('Fake upstream not reachable at '.config('upstream.base_url').'. Start it with: PHP_CLI_SERVER_WORKERS=8 php artisan serve --port=8081 and set FANS_API_URL=http://127.0.0.1:8081/_upstream');
+            $this->error('Fake upstream not reachable at '.config('services.fans.base_url').'. Start it with: PHP_CLI_SERVER_WORKERS=8 php artisan serve --port=8081 and set FANS_API_URL=http://127.0.0.1:8081/_upstream');
 
             return false;
         }

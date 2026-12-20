@@ -11,7 +11,7 @@ return [
     'queue' => env('REFRESH_QUEUE', 'refresh'),
 
     /*
-    | Timeout chain: upstream.timeout < job_timeout < horizon supervisor timeout
+    | Timeout chain: services.fans.timeout < job_timeout < horizon supervisor timeout
     | < queue.connections.redis.retry_after. See README "Timeouts".
     */
     'job_timeout' => (int) env('REFRESH_JOB_TIMEOUT', 20),

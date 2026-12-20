@@ -12,7 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
         then: function (): void {
-            if (config('upstream.fake.enabled')) {
+            if (config('services.fans.fake.enabled')) {
                 Route::group([], base_path('routes/fake-upstream.php'));
             }
         },

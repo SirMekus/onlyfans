@@ -173,15 +173,13 @@ it('grows the rate-limit backoff once per cooldown episode, not once per concurr
     expect($gate->streak($this->account))->toBe(1);
 });
 
-it('falls back to the default FANS_KEY and can bypass the API cache', function () {
-    $this->account->update(['credentials' => null]);
-    config(['upstream.fresh' => true]);
+it('can bypass the API cache', function () {
+    config(['services.fans.fresh' => true]);
     Http::fake(['upstream.test/*' => Http::response(upstreamFixture('new_format_rev11'))]);
 
     runRefresh($this->profile);
 
-    Http::assertSent(fn ($request) => $request->header('Authorization') === ['Bearer test-default-key']
-        && $request->url() === 'https://upstream.test/api/profiles/madison420ivy?fresh=true');
+    Http::assertSent(fn ($request) => $request->url() === 'https://upstream.test/api/profiles/madison420ivy?fresh=true');
 });
 
 it('pauses the account for the minute window when a success reports the quota spent', function () {

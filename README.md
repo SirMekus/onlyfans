@@ -18,10 +18,12 @@ Requirements: PHP 8.3+ (tested on 8.4) with `redis`, `pcntl`, `posix` and `pdo_s
 ```bash
 composer install
 cp .env.example .env && php artisan key:generate
-touch database/database.sqlite && php artisan migrate
 # .env: REDIS_HOST / REDIS_PORT / REDIS_PASSWORD for your Redis
 # .env: FANS_KEY=<your OnlyFansAPI key>   (FANS_API_URL empty = https://api.fansapi.com)
+touch database/database.sqlite && php artisan migrate --seed
 ```
+
+Seeding stores `FANS_KEY` as the account `default`. To add another account, put its key in a new `.env` variable and list it under `services.fans.seed_accounts` in `config/services.php`. The app reads keys only from the `accounts` table, so run `php artisan db:seed` again after changing one in `.env`.
 
 The workload and crash demos run against the local fake upstream, not the paid API. For those, start `serve` and `horizon` with `FANS_API_URL=http://127.0.0.1:8081/_upstream` (in `.env` or exported in both terminals).
 
@@ -39,14 +41,14 @@ php artisan schedule:work                                # optional: runs profil
 | `php artisan profiles:schedule-refreshes` | Queues every due profile that has no refresh pending. |
 | `php artisan workload:run --handler=legacy\|v2` | The repeatable two-account workload, with a before/after report. |
 | `REFRESH_CHAOS_ENABLED=true php artisan workload:crash` | Kills a worker after its database write, before the ack, then replays the job. Horizon must be started with the same variable. |
-| `php artisan test` | 93 tests. |
+| `php artisan test` | 96 tests. |
 | `REFRESH_HANDLER=legacy php artisan test tests/Feature/ProfileRefreshRegressionTest.php` | The regression suite run against the original handler, so it fails. |
 
 UI: `/` lists profiles with Scout search; `/profiles/{username}` shows the stored data and the attempt ledger. The **Logs** link in the nav opens the log viewer (`/log-viewer`, opcodesio/log-viewer) on the daily application logs. **Commands** opens an artisan console (`/iwu`, sirmekus/iwu); like Horizon and the log viewer it is open only in the `local` environment, since the app has no logins.
 
 ### Live retrieval (OnlyFansAPI)
 
-[`App\Repositories\OnlyFans`](app/Repositories/OnlyFans.php) calls `GET https://api.fansapi.com/api/profiles/{username}` with `Authorization: Bearer <key>`. The key is the account's own `credentials.api_key`, or `FANS_KEY` for accounts without one. An "account" here is one API key. OnlyFansAPI rate limits are shared by all keys of a team (section 9), so the per-account isolation in section 4 is only real upstream when each account's key belongs to a different team.
+[`App\Repositories\OnlyFans`](app/Repositories/OnlyFans.php) calls `GET https://api.fansapi.com/api/profiles/{username}` with `Authorization: Bearer <key>`. The key is always the account's own; an account without one fails with `account has no API key` and no call is made. An "account" here is one API key. OnlyFansAPI rate limits are shared by all keys of a team (section 9), so the per-account isolation in section 4 is only real upstream when each account's key belongs to a different team.
 
 What the client and parser do with the real response:
 - **Envelope.** The body is `{"data": {...profile...}, "_meta": {...}}`. The parser unwraps `data`; `favoritedCount` is the likes counter. The full `data` object is stored; `_meta` is not.
@@ -250,7 +252,7 @@ How to read it:
   `grep '"refresh_id":"<id>"' storage/logs/laravel-*.log`, or search for the id in the log viewer (`/log-viewer`).
   The crash evidence includes such a trail (recorded before the switch from a separate JSON `refresh` log to the daily log, so its lines are JSON).
 - **Secrets.**
-  - Account credentials (the OnlyFansAPI key) use the `encrypted:array` cast and are `$hidden`. The default key comes from `FANS_KEY`.
+  - Account credentials (the OnlyFansAPI key) use the `encrypted:array` cast and are `$hidden`. Keys enter through `AccountSeeder`.
   - The key is attached as a Bearer token only inside the `OnlyFans` repository and is never logged.
   - The `RedactSecrets` log tap masks authorization/api_key/cookie/token/sign/x-bc/session keys as a second line of defence.
   - A test asserts that the API key is sent upstream but is never passed to the logger.
@@ -362,7 +364,7 @@ See [AI.md](AI.md).
 ```
 app/Data/                    FetchResult, ParsedProfile, Classification (DTOs)
 app/Enum/                    AttemptOutcome
-app/Exceptions/              InvalidProfileResponse
+app/Exceptions/              InvalidProfileResponse, MissingApiKey
 app/Repositories/            OnlyFans (OnlyFansAPI client: one request, no retries)
 app/Helpers/                 ProfilePayloadParser (validates both formats), LegacyProfileHandler (reproduction)
 app/Services/                ResponseClassifier, ProfileStore (revision-guarded writes), AccountGate, RefreshDispatcher, RefreshSchedule, AttemptLedger, ProfileRegistry
@@ -370,7 +372,8 @@ app/Support/                 FakeUpstream (local upstream simulation), Backoff, 
 app/Jobs/                    RefreshProfile (fixed), LegacyRefreshProfile (reproduction)
 routes/fake-upstream.php     serves the fake upstream (state in Redis)
 app/Console/Commands/        profiles:fetch, profiles:schedule-refreshes, workload:run, workload:crash
-config/refresh.php, config/upstream.php
+config/refresh.php           job, retry and schedule settings
+config/services.php          `fans`: OnlyFansAPI URL, timeouts, seeded keys
 tests/Feature/Incident/      what the broken handler does
 tests/Feature/ProfileRefreshRegressionTest.php   handler-agnostic regression suite
 tests/Fixtures/upstream/     recorded response fixtures

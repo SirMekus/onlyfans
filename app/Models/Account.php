@@ -5,13 +5,16 @@ namespace App\Models;
 use Database\Factories\AccountFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * An upstream session ("account") that profile requests are made through.
- * Upstream rate limits apply per account, so isolation happens per account.
+ * An OnlyFansAPI key that profile requests are made through. Rate-limit isolation
+ * happens per account.
+ *
+ * @property-read string|null $api_key
  */
 #[Fillable(['name', 'credentials', 'max_concurrency', 'requests_per_second'])]
 #[Hidden(['credentials'])]
@@ -30,6 +33,16 @@ class Account extends Model
             'max_concurrency' => 'integer',
             'requests_per_second' => 'integer',
         ];
+    }
+
+    /**
+     * The decrypted key. The "credentials" cast encrypts on write and decrypts on read.
+     *
+     * @return Attribute<string|null, never>
+     */
+    protected function apiKey(): Attribute
+    {
+        return Attribute::get(fn (): ?string => $this->credentials['api_key'] ?? null);
     }
 
     /**
