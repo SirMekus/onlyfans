@@ -1,5 +1,5 @@
 {
-    "run_tag": "legacy-20261218-005030",
+    "run_tag": "legacy-20261220-081220",
     "handler": "legacy",
     "parameters": {
         "busy_profiles": 30,
@@ -13,16 +13,16 @@
         "worker_poll_sleep_seconds": 1,
         "max_upstream_attempts": 5
     },
-    "elapsed_seconds": 22.5,
+    "elapsed_seconds": 180,
     "duplicate_dispatches_suppressed": 0,
     "accounts": {
         "wl-busy": {
             "profiles": 30,
-            "upstream_requests": 59,
+            "upstream_requests": 66,
             "upstream_responses_by_status": {
-                "200": 21,
-                "429": 28,
-                "500": 10
+                "200": 17,
+                "429": 44,
+                "500": 5
             },
             "reported_successful_refreshes": 30,
             "verified_successful_refreshes": 0,
@@ -34,21 +34,19 @@
             "stored_previous_valid_kept": 0,
             "stored_likes_zeroed": 30,
             "profiles_with_final_failure": 0,
-            "max_oldest_waiting_age_seconds": 18,
-            "all_refreshes_finished_after_seconds": 18.02,
+            "max_oldest_waiting_age_seconds": 16.1,
+            "all_refreshes_finished_after_seconds": 18.25,
             "successful_refreshes_per_2s": {
                 "2s": 4,
                 "4s": 4,
-                "6s": 5,
-                "8s": 7,
-                "10s": 3,
-                "12s": 5,
-                "14s": 1,
+                "6s": 6,
+                "8s": 9,
+                "10s": 6,
                 "16s": 1
             },
             "first_attempt_queue_wait_ms": {
-                "p50": 8268,
-                "max": 13711
+                "p50": 7096,
+                "max": 8950
             }
         },
         "wl-calm": {
@@ -57,29 +55,30 @@
             "upstream_responses_by_status": {
                 "200": 20
             },
-            "reported_successful_refreshes": 20,
+            "reported_successful_refreshes": 19,
             "verified_successful_refreshes": 0,
             "attempts_per_verified_refresh": null,
             "outcomes": {
-                "succeeded": 20
+                "succeeded": 19
             },
             "stored_correct_latest": 0,
             "stored_previous_valid_kept": 0,
             "stored_likes_zeroed": 10,
             "profiles_with_final_failure": 0,
-            "max_oldest_waiting_age_seconds": 21,
-            "all_refreshes_finished_after_seconds": 21.05,
+            "max_oldest_waiting_age_seconds": 177.9,
+            "all_refreshes_finished_after_seconds": null,
             "successful_refreshes_per_2s": {
-                "14s": 2,
-                "16s": 4,
-                "18s": 7,
-                "20s": 7
+                "10s": 3,
+                "12s": 1,
+                "16s": 5,
+                "18s": 3,
+                "22s": 7
             },
             "first_attempt_queue_wait_ms": {
-                "p50": 17837,
-                "max": 20473
+                "p50": 16069,
+                "max": 21495
             }
         }
     },
-    "max_oldest_waiting_job_age_seconds": 21
+    "max_oldest_waiting_job_age_seconds": 177.9
 }

@@ -1,5 +1,5 @@
 ## 1. upstream serves the OLD format: likes 120000, revision 10
-Refresh abe85ce3-86a8-44b3-bcba-646120a2a735 ran for madison420ivy via account default.
+Refresh f197c066-eea3-4d33-9e0d-0945658b73f5 ran for madison420ivy via account default.
 +-------------------+--------------------------+
 | field | value |
 +-------------------+--------------------------+
@@ -8,25 +8,25 @@ Refresh abe85ce3-86a8-44b3-bcba-646120a2a735 ran for madison420ivy via account d
 | detail | valid top_level response |
 | likes | 120000 |
 | revision | 10 |
-| last_succeeded_at | 2026-12-18 00:55:03 |
+| last_succeeded_at | 2026-12-20 08:20:23 |
 | last_failure | — |
 +-------------------+--------------------------+
 
 ## 2. upstream rate-limits the account for 15s (429 without Retry-After, 30% empty 500s) and switches to the NEW format
-Refresh 9355937d-d368-4d8c-8ee2-301ee1b2b457 queued for madison420ivy via account default.
-  (queued on Horizon; 4s later, still rate limited:)
- stored: likes=120000 rev=10 last_succeeded_at=2026-12-18 00:55:03 last_attempted_at=2026-12-18 00:55:07 pending=yes next_refresh_at=2026-12-19 00:55:03
- ledger: 00:55:03 refresh=abe85ce3 attempt=1 succeeded http=200 likes=120000 rev=10 (valid top_level response)
- ledger: 00:55:05 refresh=9355937d attempt=1 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
- ledger: 00:55:07 refresh=9355937d attempt=2 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
+Refresh cbab9ccb-8a08-402f-a18a-e035eef6996b queued for madison420ivy via account default.
+  (queued on Horizon; about 4s later, still rate limited:)
+ stored: likes=120000 rev=10 last_succeeded_at=2026-12-20 08:20:23 last_attempted_at=2026-12-20 08:20:31 pending=yes next_refresh_at=2026-12-21 08:20:23
+ ledger: 08:20:23 refresh=f197c066 attempt=1 succeeded http=200 likes=120000 rev=10 (valid top_level response)
+ ledger: 08:20:27 refresh=cbab9ccb attempt=1 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
+ ledger: 08:20:31 refresh=cbab9ccb attempt=2 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
 
 ## 3. after the rate limit clears
- stored: likes=121000 rev=11 last_succeeded_at=2026-12-18 00:55:21 last_attempted_at=2026-12-18 00:55:21 pending=no next_refresh_at=2026-12-19 00:55:21
- ledger: 00:55:03 refresh=abe85ce3 attempt=1 succeeded http=200 likes=120000 rev=10 (valid top_level response)
- ledger: 00:55:05 refresh=9355937d attempt=1 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
- ledger: 00:55:07 refresh=9355937d attempt=2 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
- ledger: 00:55:11 refresh=9355937d attempt=3 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
- ledger: 00:55:21 refresh=9355937d attempt=4 succeeded http=200 likes=121000 rev=11 (valid nested_profile response)
+ stored: likes=121000 rev=11 last_succeeded_at=2026-12-20 08:20:40 last_attempted_at=2026-12-20 08:20:40 pending=no next_refresh_at=2026-12-21 08:20:40
+ ledger: 08:20:23 refresh=f197c066 attempt=1 succeeded http=200 likes=120000 rev=10 (valid top_level response)
+ ledger: 08:20:27 refresh=cbab9ccb attempt=1 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
+ ledger: 08:20:31 refresh=cbab9ccb attempt=2 rate_limited http=429 likes=- rev=- (rate limited, no Retry-After)
+ ledger: 08:20:35 refresh=cbab9ccb attempt=3 server_error http=500 likes=- rev=- (server error, empty body)
+ ledger: 08:20:40 refresh=cbab9ccb attempt=4 succeeded http=200 likes=121000 rev=11 (valid nested_profile response)
 
 ## 4. scheduler: make the 10 wl-calm profiles due, then run the scheduler twice
 Queued 10 refresh(es).

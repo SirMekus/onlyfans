@@ -3,120 +3,120 @@
   ✓ that true is true                                                    0.01s  
 
    PASS  Tests\Feature\AccountSetupTest
-  ✓ it seeds one account per configured key, encrypted, and updates the… 1.30s  
-  ✓ it fails permanently without calling the API when the account has n… 0.26s  
-  ✓ it refuses to fetch through an account that does not exist           0.08s  
+  ✓ it seeds one account per configured key, encrypted, and updates the… 1.38s  
+  ✓ it fails permanently without calling the API when the account has n… 0.25s  
+  ✓ it refuses to fetch through an account that does not exist           0.13s  
 
    PASS  Tests\Feature\ExampleTest
-  ✓ the application returns a successful response                        0.18s  
+  ✓ the application returns a successful response                        0.43s  
 
    PASS  Tests\Feature\Incident\LegacyHandlerReproductionTest
-  ✓ it reads the new nested format as likes = 0 and calls it a success   0.32s  
-  ✓ it overwrites likes with 0 on a 429 without Retry-After and calls i… 0.12s  
-  ✓ it overwrites likes with 0 on an empty-body 500 and calls it a succ… 0.13s  
-  ✓ it lets an older revision that arrives last overwrite newer data     0.18s  
+  ✓ it reads the new nested format as likes = 0 and calls it a success   0.15s  
+  ✓ it overwrites likes with 0 on a 429 without Retry-After and calls i… 0.09s  
+  ✓ it overwrites likes with 0 on an empty-body 500 and calls it a succ… 0.11s  
+  ✓ it lets an older revision that arrives last overwrite newer data     0.11s  
   ✓ it calls the upstream again for every duplicate delivery             0.12s  
-  ✓ it parses the new format into a profile with likes 0 and nothing el… 0.05s  
-  ✓ it parses an error body into a profile with likes 0 and no revision  0.11s  
-  ✓ it cannot get a profile without a revision past ProfileStore         0.06s  
+  ✓ it parses the new format into a profile with likes 0 and nothing el… 0.10s  
+  ✓ it parses an error body into a profile with likes 0 and no revision  0.10s  
+  ✓ it cannot get a profile without a revision past ProfileStore         0.50s  
 
    PASS  Tests\Feature\ProfilePayloadParserTest
-  ✓ it parses the old format inside the data envelope                    0.11s  
-  ✓ it parses the new nested format inside the data envelope             0.05s  
-  ✓ it parses the live OnlyFansAPI profile shape, using cached_at as th… 0.05s  
-  ✓ it uses the response time as the revision for an uncached response   0.05s  
-  ✓ it prefers an explicit revision over the snapshot time               0.07s  
-  ✓ it accepts an explicit zero                                          0.08s  
-  ✓ it rejects invalid bodies with dataset "empty body"                  0.10s  
-  ✓ it rejects invalid bodies with dataset "truncated JSON"              0.09s  
-  ✓ it rejects invalid bodies with dataset "JSON list"                   0.11s  
-  ✓ it rejects invalid bodies with dataset "error body"                  0.08s  
-  ✓ it rejects invalid bodies with dataset "not found body"              0.07s  
+  ✓ it parses the old format inside the data envelope                    0.10s  
+  ✓ it parses the new nested format inside the data envelope             0.09s  
+  ✓ it parses the live OnlyFansAPI profile shape, using cached_at as th… 0.06s  
+  ✓ it uses the response time as the revision for an uncached response   0.07s  
+  ✓ it prefers an explicit revision over the snapshot time               0.06s  
+  ✓ it accepts an explicit zero                                          0.05s  
+  ✓ it rejects invalid bodies with dataset "empty body"                  0.03s  
+  ✓ it rejects invalid bodies with dataset "truncated JSON"              0.05s  
+  ✓ it rejects invalid bodies with dataset "JSON list"                   0.06s  
+  ✓ it rejects invalid bodies with dataset "error body"                  0.05s  
+  ✓ it rejects invalid bodies with dataset "not found body"              0.06s  
   ✓ it rejects invalid bodies with dataset "data not an object"          0.06s  
-  ✓ it rejects invalid bodies with dataset "bad cached_at"               0.07s  
-  ✓ it rejects invalid bodies with dataset "envelope without any revisi… 0.06s  
-  ✓ it rejects invalid bodies with dataset "missing likes"               0.08s  
+  ✓ it rejects invalid bodies with dataset "bad cached_at"               0.05s  
+  ✓ it rejects invalid bodies with dataset "envelope without any revisi… 0.03s  
+  ✓ it rejects invalid bodies with dataset "missing likes"               0.04s  
   ✓ it rejects invalid bodies with dataset "negative likes"              0.06s  
-  ✓ it rejects invalid bodies with dataset "string likes"                0.06s  
-  ✓ it rejects invalid bodies with dataset "float likes"                 0.07s  
-  ✓ it rejects invalid bodies with dataset "null likes"                  0.11s  
-  ✓ it rejects invalid bodies with dataset "profile not an object"       0.09s  
-  ✓ it rejects invalid bodies with dataset "missing revision"            0.06s  
-  ✓ it rejects invalid bodies with dataset "zero revision"               0.07s  
-  ✓ it rejects invalid bodies with dataset "wrong profile"               0.09s  
+  ✓ it rejects invalid bodies with dataset "string likes"                0.02s  
+  ✓ it rejects invalid bodies with dataset "float likes"                 0.03s  
+  ✓ it rejects invalid bodies with dataset "null likes"                  0.02s  
+  ✓ it rejects invalid bodies with dataset "profile not an object"       0.02s  
+  ✓ it rejects invalid bodies with dataset "missing revision"            0.02s  
+  ✓ it rejects invalid bodies with dataset "zero revision"               0.02s  
+  ✓ it rejects invalid bodies with dataset "wrong profile"               0.02s  
 
    PASS  Tests\Feature\ProfileRefreshRegressionTest
-  ✓ response format → it accepts the new nested format (profile.likes)   0.18s  
+  ✓ response format → it accepts the new nested format (profile.likes)   0.07s  
   ✓ response format → it still accepts the old top-level format          0.08s  
-  ✓ response format → it treats a missing likes field as invalid, not a… 0.09s  
-  ✓ response format → it stores an explicit numeric zero                 0.08s  
-  ✓ response format → it rejects negative and non-numeric likes with ('… 0.09s  
-  ✓ response format → it rejects negative and non-numeric likes with ('… 0.08s  
-  ✓ response format → it rejects negative and non-numeric likes with ('… 0.08s  
-  ✓ failed requests → it keeps the last valid profile on 429 without Re… 0.12s  
-  ✓ failed requests → it keeps the last valid profile on a 500 with an…  0.12s  
-  ✓ failed requests → it keeps the last valid profile on a timeout       0.15s  
-  ✓ ordering and duplicates → it does not let an older revision that ar… 0.19s  
-  ✓ ordering and duplicates → it processes a duplicate delivery of the…  0.09s  
+  ✓ response format → it treats a missing likes field as invalid, not a… 0.10s  
+  ✓ response format → it stores an explicit numeric zero                 0.14s  
+  ✓ response format → it rejects negative and non-numeric likes with ('… 0.06s  
+  ✓ response format → it rejects negative and non-numeric likes with ('… 0.06s  
+  ✓ response format → it rejects negative and non-numeric likes with ('… 0.03s  
+  ✓ failed requests → it keeps the last valid profile on 429 without Re… 0.09s  
+  ✓ failed requests → it keeps the last valid profile on a 500 with an…  0.06s  
+  ✓ failed requests → it keeps the last valid profile on a timeout       0.10s  
+  ✓ ordering and duplicates → it does not let an older revision that ar… 0.13s  
+  ✓ ordering and duplicates → it processes a duplicate delivery of the…  0.11s  
 
    PASS  Tests\Feature\ProfileRegistryTest
-  ✓ it never creates duplicate profiles for the same username            0.09s  
-  ✓ it returns the existing row when a concurrent insert wins the race   0.09s  
+  ✓ it never creates duplicate profiles for the same username            0.05s  
+  ✓ it returns the existing row when a concurrent insert wins the race   0.02s  
 
    PASS  Tests\Feature\RedactSecretsTest
-  ✓ it masks secret-looking keys at any depth                            0.07s  
+  ✓ it masks secret-looking keys at any depth                            0.02s  
 
    PASS  Tests\Feature\RefreshProfileJobTest
-  ✓ it releases a rate-limited attempt with a randomized delay and cool… 0.09s  
-  ✓ it honours Retry-After when the upstream sends it                    0.06s  
-  ✓ it defers without calling the upstream while the account is cooling… 0.11s  
-  ✓ it caps concurrent upstream calls per account                        0.09s  
-  ✓ it gives up after max_upstream_attempts and records a distinguishab… 0.12s  
-  ✓ it does not retry permanent failures with (404, 'profile not found…  0.09s  
-  ✓ it does not retry permanent failures with (401, 'API key not author… 0.14s  
-  ✓ it does not retry permanent failures with (402, 'out of API credits… 0.16s  
-  ✓ it is idempotent when replayed after its database write but before…  0.14s  
-  ✓ it keeps last attempt, last success and last failure separate        0.17s  
-  ✓ it clears the pending marker when the worker gives up on the job     0.09s  
-  ✓ it sends the account API key as a Bearer token and never logs it     0.14s  
-  ✓ it paces an account to its requests_per_second without calling the…  0.14s  
-  ✓ it grows the rate-limit backoff once per cooldown episode, not once… 0.08s  
-  ✓ it can bypass the API cache                                          0.10s  
-  ✓ it pauses the account for the minute window when a success reports…  0.13s  
+  ✓ it releases a rate-limited attempt with a randomized delay and cool… 0.03s  
+  ✓ it honours Retry-After when the upstream sends it                    0.03s  
+  ✓ it defers without calling the upstream while the account is cooling… 0.04s  
+  ✓ it caps concurrent upstream calls per account                        0.03s  
+  ✓ it gives up after max_upstream_attempts and records a distinguishab… 0.15s  
+  ✓ it does not retry permanent failures with (404, 'profile not found…  0.06s  
+  ✓ it does not retry permanent failures with (401, 'API key not author… 0.08s  
+  ✓ it does not retry permanent failures with (402, 'out of API credits… 0.09s  
+  ✓ it is idempotent when replayed after its database write but before…  0.13s  
+  ✓ it keeps last attempt, last success and last failure separate        0.14s  
+  ✓ it clears the pending marker when the worker gives up on the job     0.08s  
+  ✓ it sends the account API key as a Bearer token and never logs it     0.06s  
+  ✓ it paces an account to its requests_per_second without calling the…  0.12s  
+  ✓ it grows the rate-limit backoff once per cooldown episode, not once… 0.07s  
+  ✓ it can bypass the API cache                                          0.13s  
+  ✓ it pauses the account for the minute window when a success reports…  0.10s  
 
    PASS  Tests\Feature\RefreshSchedulingTest
-  ✓ it puts profiles above 100,000 likes on 24h and everything else on…  0.17s  
-  ✓ it puts profiles above 100,000 likes on 24h and everything else on…  0.06s  
-  ✓ it puts profiles above 100,000 likes on 24h and everything else on…  0.08s  
-  ✓ it puts profiles above 100,000 likes on 24h and everything else on…  0.08s  
   ✓ it puts profiles above 100,000 likes on 24h and everything else on…  0.07s  
+  ✓ it puts profiles above 100,000 likes on 24h and everything else on…  0.07s  
+  ✓ it puts profiles above 100,000 likes on 24h and everything else on…  0.05s  
+  ✓ it puts profiles above 100,000 likes on 24h and everything else on…  0.02s  
+  ✓ it puts profiles above 100,000 likes on 24h and everything else on…  0.02s  
   ✓ it schedules the next refresh from the accepted likes value with (1… 0.13s  
   ✓ it schedules the next refresh from the accepted likes value with (1… 0.08s  
-  ✓ it queues due profiles once and does not queue them again while pen… 0.08s  
-  ✓ it ignores a duplicate trigger for a profile that is already queued  0.08s  
-  ✓ it re-queues a refresh that has been pending longer than the stuck…  0.06s  
+  ✓ it queues due profiles once and does not queue them again while pen… 0.13s  
+  ✓ it ignores a duplicate trigger for a profile that is already queued  0.06s  
+  ✓ it re-queues a refresh that has been pending longer than the stuck…  0.04s  
 
    PASS  Tests\Feature\ResponseClassifierTest
-  ✓ it maps statuses and transport errors to outcomes with dataset "200… 0.08s  
-  ✓ it maps statuses and transport errors to outcomes with dataset "200… 0.08s  
-  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.06s  
-  ✓ it maps statuses and transport errors to outcomes with dataset "500… 0.05s  
-  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.07s  
-  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.10s  
-  ✓ it maps statuses and transport errors to outcomes with dataset "tim… 0.07s  
-  ✓ it maps statuses and transport errors to outcomes with dataset "con… 0.04s  
-  ✓ it maps statuses and transport errors to outcomes with dataset "too… 0.05s  
-  ✓ it maps statuses and transport errors to outcomes with dataset "200… 0.05s  
-  ✓ it maps statuses and transport errors to outcomes with dataset "401… 0.06s  
-  ✓ it maps statuses and transport errors to outcomes with dataset "402… 0.09s  
-  ✓ it maps statuses and transport errors to outcomes with dataset "404… 0.06s  
-  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.05s  
-  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.06s  
-  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.06s  
-  ✓ it parses Retry-After as seconds or as an HTTP date                  0.06s  
-  ✓ it waits out the minute window when the rate-limit headers say the…  0.06s  
-  ✓ it uses the Date header as the revision of an uncached response      0.05s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "200… 0.04s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "200… 0.03s  
+  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.03s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "500… 0.02s  
+  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.02s  
+  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.02s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "tim… 0.02s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "con… 0.03s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "too… 0.03s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "200… 0.03s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "401… 0.03s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "402… 0.02s  
+  ✓ it maps statuses and transport errors to outcomes with dataset "404… 0.02s  
+  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.02s  
+  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.02s  
+  ✓ it maps statuses and transport errors to outcomes with (Closure Obj… 0.02s  
+  ✓ it parses Retry-After as seconds or as an HTTP date                  0.02s  
+  ✓ it waits out the minute window when the rate-limit headers say the…  0.02s  
+  ✓ it uses the Date header as the revision of an uncached response      0.02s  
 
   Tests:    96 passed (255 assertions)
-  Duration: 10.92s
+  Duration: 9.74s
 

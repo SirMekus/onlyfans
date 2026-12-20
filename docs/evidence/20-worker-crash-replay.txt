@@ -1,13 +1,13 @@
-Dispatched refresh cd2b48e5-8d71-44c9-b82e-3ae0bd4a3b8b; the first worker to run it will SIGKILL itself after writing. retry_after=40s
+Dispatched refresh b6a4ed97-4427-474a-a2b6-25c41dd8ce97; the first worker to run it will SIGKILL itself after writing. retry_after=40s
 0.012000010pending[]
 1.012100011pending{"wl-crash:200":1}
-41.212100011doneunchanged{"wl-crash:200":2}
+40.512100011doneunchanged{"wl-crash:200":2}
 +------+--------+----------+---------+-----------------+--------------------+
 | t(s) | likes | revision | refresh | ledger outcomes | upstream requests |
 +------+--------+----------+---------+-----------------+--------------------+
 | 0.0 | 120000 | 10 | pending | | [] |
 | 1.0 | 121000 | 11 | pending | | {"wl-crash:200":1} |
-| 41.2 | 121000 | 11 | done | unchanged | {"wl-crash:200":2} |
+| 40.5 | 121000 | 11 | done | unchanged | {"wl-crash:200":2} |
 +------+--------+----------+---------+-----------------+--------------------+
 Replaying the finished job (same refresh id) as if the queue delivered it again..
 +---------------------------------+------------------------------+
@@ -20,10 +20,10 @@ Replaying the finished job (same refresh id) as if the queue delivered it again.
 | upstream requests after replay | {"wl-crash:200":2} |
 +---------------------------------+------------------------------+
 
-Horizon worker pids before: 27270 27271 27272 27273   after: 27270 27271 27273 27300 (27272 was SIGKILLed and replaced)
+Horizon worker pids before: 28459 28460 28461 28462   after: 28459 28460 28461 30250  (28462 was SIGKILLed and replaced by 30250)
 
-Log trail for this refresh (storage/logs/refresh-*.log):
-00:52:27.696 INFO refresh.dispatched {"profile_id": 201, "account_id": 11}
-00:52:28.538 CRITICAL chaos.killing_worker_after_write {"account_id": 11, "profile_id": 201, "job_uuid": "6b32073a-917f-4386-bfe4-988287a1643c", "queue_attempt": 1, "upstream_attempt": 1, "pid": 27272}
-00:53:08.803 INFO refresh.finished {"account_id": 11, "profile_id": 201, "job_uuid": "6b32073a-917f-4386-bfe4-988287a1643c", "queue_attempt": 2, "upstream_attempt": 1, "outcome": "unchanged", "detail": "valid nested_profile response"}
-00:53:09.718 WARNING refresh.duplicate_skipped {"account_id": 11, "profile_id": 201, "job_uuid": "ac4ef964-65a4-4fdc-8c05-fdf72614cda1", "queue_attempt": 1}
+Log trail for this refresh (storage/logs/laravel-*.log):
+[2026-12-20 08:17:53] local.INFO: refresh.dispatched {"profile_id":122,"account_id":8,"refresh_id":"b6a4ed97-4427-474a-a2b6-25c41dd8ce97","handler":"v2","run_tag":"crash-20261220-081753"} 
+[2026-12-20 08:17:54] local.CRITICAL: chaos.killing_worker_after_write {"pid":28462} {"account_id":8,"profile_id":122,"refresh_id":"b6a4ed97-4427-474a-a2b6-25c41dd8ce97","job_uuid":"18969f94-cb1f-4af7-8d65-31996f691e0e","queue_attempt":1,"upstream_attempt":1}
+[2026-12-20 08:18:33] local.INFO: refresh.finished {"outcome":"unchanged","http_status":200,"duration_ms":86,"revision":11,"detail":"valid nested_profile response"} {"account_id":8,"profile_id":122,"refresh_id":"b6a4ed97-4427-474a-a2b6-25c41dd8ce97","job_uuid":"18969f94-cb1f-4af7-8d65-31996f691e0e","queue_attempt":2,"upstream_attempt":1}
+[2026-12-20 08:18:34] local.WARNING: refresh.duplicate_skipped  {"account_id":8,"profile_id":122,"refresh_id":"b6a4ed97-4427-474a-a2b6-25c41dd8ce97","job_uuid":"a1bfa88f-eeb5-42b1-a2f6-13ccafca8214","queue_attempt":1}

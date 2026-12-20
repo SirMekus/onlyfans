@@ -200,21 +200,25 @@ Production values would scale together. For example: HTTP 10s, job 30s, supervis
 
 | Same workload | Legacy: busy | Legacy: calm | **Fixed: busy** | **Fixed: calm** | Fixed, repeat: busy / calm |
 |---|---:|---:|---:|---:|---:|
-| Upstream requests | 59 | 20 (duplicates ran) | 36 | 10 | 37 / 10 |
+| Upstream requests | 65 | 20 (duplicates ran) | 35 | 10 | 39 / 10 |
 | Successful refreshes *reported* | 30 | 20 | 30 | 10 | 30 / 10 |
 | Successful refreshes *verified* | **0** | **0** | **30** | **10** | 30 / 10 |
-| Attempts per verified refresh | ∞ | ∞ | **1.20** | **1.00** | 1.23 / 1.00 |
+| Attempts per verified refresh | ∞ | ∞ | **1.17** | **1.00** | 1.30 / 1.00 |
 | Stored rows with likes zeroed | **30** | **10** | 0 | 0 | 0 / 0 |
-| Oldest waiting job age (max) | 18.0s | **21.0s** | 29.7s | **1.8s** | 23.8s / 2.0s |
-| All refreshes done after | 18.0s | 21.1s | 30.3s | 2.4s | 24.4s / 2.7s |
-| Upstream responses | 200×21, 429×28, 500×10 | 200×20 | 200×30, 429×5, 500×1 | 200×10 | 200×30, 429×6, 500×1 / 200×10 |
+| Oldest waiting job age (max) | 11.7s | **11.9s** | 29.3s | **2.5s** | 30.5s / 5.2s |
+| All refreshes done after | 12.2s | 12.5s | 29.5s | 3.8s | 30.1s / 4.8s |
+| Upstream responses | 200×20, 429×38, 500×7 | 200×20 | 200×30, 429×5 | 200×10 | 200×30, 429×4, 500×5 / 200×10 |
 | Duplicate triggers suppressed | 0 | | 10 | | 10 |
 
+These runs were made on 2026-12-20 against the current code. Times are accurate to about ±2s: the WSL clock on this machine occasionally steps back by up to 1.8s. Counts and stored data are not affected.
+
+An earlier legacy run the same day (`legacy-20261220-081220.json`) is not in the table: one job died on SQLite's `database is locked`, so its profile stayed pending and the run waited until its timeout. It too zeroed all 40 rows. See section 9.
+
 How to read it:
-- **Legacy** looks fast because it "finishes" every job by writing zeros. All 40 profiles were destroyed, including the 10 healthy ones, whose responses were valid but in the new format. The healthy account waited **~21s** behind the noisy one, with p50 first-attempt queue wait **17.8s**, because workers sat in `Http::retry` sleeps.
+- **Legacy** looks fast because it "finishes" every job by writing zeros. All 40 profiles were destroyed, including the 10 healthy ones, whose responses were valid but in the new format. The healthy account waited **~12s** behind the noisy one, with p50 first-attempt queue wait **11.0s**, because workers sat in `Http::retry` sleeps.
 - **Fixed:**
-  - The calm account finishes in **~2.5s**, with a 0.5–0.7s p50 queue wait, while the busy account is still in its storm.
-  - The busy account retries only ~6 times in total during the storm, instead of hammering. It recovers as soon as the limit clears, at about 2 successes/s (the per-2s timeline is in the report).
+  - The calm account finishes in **4–5s**, with a p50 queue wait of about 1.9s, while the busy account is still in its storm.
+  - The busy account retries only 5–9 times in total during the storm, instead of hammering. It recovers as soon as the limit clears, at about 2 successes/s (the per-2s timeline is in the report).
   - All 40 rows are correct.
   - The busy account's oldest job is "older" than in legacy because waiting out a rate limit is honest work. 8s of storm plus 30 profiles at ≤3 req/s means ~18s at best. The remainder is backoff jitter and whole-second release granularity.
 
@@ -222,7 +226,7 @@ How to read it:
 1. The first fixed run took 54s for busy and 9s for calm, at 1.5 attempts per refresh: `v2-…004528.json`. The log showed two causes:
    - Horizon's default 3s poll `sleep` while every ready job was delayed.
    - Each concurrent 429 bumping the backoff streak, which overshot the storm.
-2. Fixing those (sleep 1, slot-busy release 1s, a streak step per episode, pacing) produced the runs above.
+2. Fixing those (sleep 1, slot-busy release 1s, a streak step per episode, pacing) brought it down to the level shown above.
 
 ---
 
@@ -230,7 +234,7 @@ How to read it:
 
 `workload:crash` ([`20-worker-crash-replay.txt`](docs/evidence/20-worker-crash-replay.txt)):
 1. Queues a refresh. The upstream serves revision 11; revision 10 is stored.
-2. The worker writes revision 11 to `profiles`, then `SIGKILL`s itself: before the ledger row, before clearing the pending claim, before the Redis ack. Horizon replaced pid 27272 with 27300.
+2. The worker writes revision 11 to `profiles`, then `SIGKILL`s itself: before the ledger row, before clearing the pending claim, before the Redis ack. Horizon replaced pid 28462 with 30250.
 3. The job stays in `queues:refresh:reserved`. After `retry_after` (40s) another worker pops it and fetches again (upstream counter 1 → 2). The revision guard sees an equal revision, so the outcome is `unchanged` and the refresh completes with one profile row and correct data.
 4. The command then pushes the identical job again, with the same refresh id. The result is `duplicate_skipped` and **zero** extra upstream calls.
 
@@ -250,7 +254,7 @@ How to read it:
 - **Logs.** The default `daily` channel writes `storage/logs/laravel-YYYY-MM-DD.log` (14 days kept) in Laravel's standard format, one line per event: `refresh.dispatched`, `refresh.deferred.account_cooldown`, `refresh.retry_scheduled`, `refresh.finished`, `refresh.finished.retries_exhausted`, `refresh.duplicate_skipped` and `refresh.job_failed`.
 - **Correlation.** Laravel `Context` attaches `account_id`, `profile_id`, `refresh_id`, `job_uuid`, `queue_attempt` and `upstream_attempt` to every line. To follow one refresh:
   `grep '"refresh_id":"<id>"' storage/logs/laravel-*.log`, or search for the id in the log viewer (`/log-viewer`).
-  The crash evidence includes such a trail (recorded before the switch from a separate JSON `refresh` log to the daily log, so its lines are JSON).
+  The crash evidence includes such a trail.
 - **Secrets.**
   - Account credentials (the OnlyFansAPI key) use the `encrypted:array` cast and are `$hidden`. Keys enter through `AccountSeeder`.
   - The key is attached as a Bearer token only inside the `OnlyFans` repository and is never logged.
@@ -271,7 +275,7 @@ How to read it:
 |---|---|
 | Peak arrival rate (p99 per minute) and its shape | The scheduler bunches work. All profiles added at the same time come due at the same time, every 24h or 72h. |
 | Job duration distribution (p50/p99), mostly upstream latency | Concurrency needed ≈ arrival rate × duration. At 579/s × 0.3s ≈ 175 busy workers on average; at peak × p99 it is several times that. |
-| Retry amplification (attempts / refresh, per account) | 1.2 in the workload. During an upstream incident it multiplies load exactly when capacity is lowest. |
+| Retry amplification (attempts / refresh, per account) | 1.2–1.3 in the workload. During an upstream incident it multiplies load exactly when capacity is lowest. |
 | Released/deferred executions per real attempt | Each deferral is a pop, a DB read and a release. A cooling account with 100k queued jobs churns Redis. |
 | DB writes/s and lock waits | Each attempt is ≥1 profile UPDATE, 1 ledger INSERT and the pending-claim updates: about 3–4 writes per refresh, so 2–3k writes/s at average. |
 | Redis memory, ops/s and the delayed-set size | Delayed jobs sit in one ZSET per queue, and `migrate` moves them in batches on every pop. |
@@ -338,7 +342,7 @@ Rolling back means returning to the previous release but **keeping the refresh s
 - **The revision is a snapshot time, not an upstream version.** Two cached responses with the same `cached_at` are treated as the same data (`unchanged`). With the default cached mode, data can be as old as the API's cache; use `FANS_API_FRESH=true` when freshness matters more than credits.
 - **Rate limits are per API key (team), not per OnlyFans account.** Several accounts sharing one key share one limit, and the per-account gate doesn't know that. Give each account its own key, or one account per key.
 - **The 60s quota pause is a fixed upper bound.** The docs don't say when the minute window resets.
-- **SQLite with WAL** is used for the demo. During development, running `migrate:fresh` while Horizon workers held the database open corrupted it, and it had to be recreated. Use MySQL or Postgres for anything real.
+- **SQLite with WAL** is used for the demo. It allows one writer at a time: in one of four workload runs on 2026-12-20, a legacy job failed with `database is locked` after waiting for the write lock. The fixed job is retried by the queue if that happens; the legacy one (`tries = 1`) is lost. During development, running `migrate:fresh` while Horizon workers held the database open corrupted it, and it had to be recreated. Use MySQL or Postgres for anything real.
 - The **ledger undercounts attempts** lost to a hard crash (section 5).
 - **Pacing granularity is whole seconds** (`release()` takes integer seconds, and the limiter window is 1s). Paced accounts reach ~2/s against a configured 3/s.
 - An `invalid_response` is not retried within the same refresh, and a **new third format** would be rejected (safely) until the parser learns it. Alerting on the `invalid_response` rate is the intended guard, but it isn't wired up.
@@ -348,14 +352,14 @@ Rolling back means returning to the previous release but **keeping the refresh s
 
 ## 10. Time spent
 
-About 45 minutes of AI-assisted implementation time, plus setup. That covers:
-- reading the task,
-- scaffolding,
-- the integration and job code,
-- tests,
-- running the workloads and crash demo,
-- tuning from the first workload run,
-- writing this README.
+About 3 hours in total, with AI assistance. That covers:
+- reading the task and setting up the repository,
+- reproducing the incident, then the fixed job and its tests,
+- running and tuning the workloads and the crash demo,
+- live retrieval through OnlyFansAPI,
+- review and restructuring, account seeding and logging,
+- the log viewer and artisan console,
+- this README.
 
 See [AI.md](AI.md).
 

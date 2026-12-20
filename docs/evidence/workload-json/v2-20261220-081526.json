@@ -1,5 +1,5 @@
 {
-    "run_tag": "v2-20261218-005138",
+    "run_tag": "v2-20261220-081526",
     "handler": "v2",
     "parameters": {
         "busy_profiles": 30,
@@ -13,45 +13,43 @@
         "worker_poll_sleep_seconds": 1,
         "max_upstream_attempts": 5
     },
-    "elapsed_seconds": 24.4,
+    "elapsed_seconds": 29.5,
     "duplicate_dispatches_suppressed": 10,
     "accounts": {
         "wl-busy": {
             "profiles": 30,
-            "upstream_requests": 37,
+            "upstream_requests": 35,
             "upstream_responses_by_status": {
                 "200": 30,
-                "429": 6,
-                "500": 1
+                "429": 5
             },
             "reported_successful_refreshes": 30,
             "verified_successful_refreshes": 30,
-            "attempts_per_verified_refresh": 1.23,
+            "attempts_per_verified_refresh": 1.17,
             "outcomes": {
-                "rate_limited": 6,
-                "server_error": 1,
+                "rate_limited": 5,
                 "succeeded": 30
             },
             "stored_correct_latest": 30,
             "stored_previous_valid_kept": 0,
             "stored_likes_zeroed": 0,
             "profiles_with_final_failure": 0,
-            "max_oldest_waiting_age_seconds": 23.8,
-            "all_refreshes_finished_after_seconds": 24.4,
+            "max_oldest_waiting_age_seconds": 29.3,
+            "all_refreshes_finished_after_seconds": 29.53,
             "successful_refreshes_per_2s": {
-                "6s": 2,
-                "8s": 4,
-                "10s": 2,
-                "12s": 4,
-                "14s": 3,
-                "16s": 3,
+                "12s": 2,
+                "14s": 5,
+                "16s": 2,
                 "18s": 4,
-                "20s": 4,
-                "22s": 4
+                "20s": 2,
+                "22s": 4,
+                "24s": 4,
+                "26s": 2,
+                "28s": 5
             },
             "first_attempt_queue_wait_ms": {
-                "p50": 13788,
-                "max": 23703
+                "p50": 19388,
+                "max": 29063
             }
         },
         "wl-calm": {
@@ -70,17 +68,17 @@
             "stored_previous_valid_kept": 0,
             "stored_likes_zeroed": 0,
             "profiles_with_final_failure": 0,
-            "max_oldest_waiting_age_seconds": 2,
-            "all_refreshes_finished_after_seconds": 2.65,
+            "max_oldest_waiting_age_seconds": 2.5,
+            "all_refreshes_finished_after_seconds": 3.82,
             "successful_refreshes_per_2s": {
-                "0s": 8,
-                "2s": 2
+                "0s": 6,
+                "2s": 4
             },
             "first_attempt_queue_wait_ms": {
-                "p50": 694,
-                "max": 2042
+                "p50": 1800,
+                "max": 2345
             }
         }
     },
-    "max_oldest_waiting_job_age_seconds": 23.8
+    "max_oldest_waiting_job_age_seconds": 29.3
 }

@@ -1,17 +1,17 @@
 
    FAIL  Tests\Feature\ProfileRefreshRegressionTest
-  ⨯ response format → it accepts the new nested format (profile.likes)   0.57s  
-  ✓ response format → it still accepts the old top-level format          0.03s  
-  ⨯ response format → it treats a missing likes field as invalid, not a… 0.04s  
-  ✓ response format → it stores an explicit numeric zero                 0.06s  
-  ⨯ response format → it rejects negative and non-numeric likes with ('… 0.06s  
-  ⨯ response format → it rejects negative and non-numeric likes with ('… 0.07s  
-  ⨯ response format → it rejects negative and non-numeric likes with ('… 0.06s  
-  ⨯ failed requests → it keeps the last valid profile on 429 without Re… 0.04s  
-  ⨯ failed requests → it keeps the last valid profile on a 500 with an…  0.04s  
-  ⨯ failed requests → it keeps the last valid profile on a timeout       0.03s  
-  ⨯ ordering and duplicates → it does not let an older revision that ar… 0.04s  
-  ⨯ ordering and duplicates → it processes a duplicate delivery of the…  0.04s  
+  ⨯ response format → it accepts the new nested format (profile.likes)   1.64s  
+  ✓ response format → it still accepts the old top-level format          0.11s  
+  ⨯ response format → it treats a missing likes field as invalid, not a… 0.10s  
+  ✓ response format → it stores an explicit numeric zero                 0.15s  
+  ⨯ response format → it rejects negative and non-numeric likes with ('… 0.13s  
+  ⨯ response format → it rejects negative and non-numeric likes with ('… 0.10s  
+  ⨯ response format → it rejects negative and non-numeric likes with ('… 0.04s  
+  ⨯ failed requests → it keeps the last valid profile on 429 without Re… 0.09s  
+  ⨯ failed requests → it keeps the last valid profile on a 500 with an…  0.09s  
+  ⨯ failed requests → it keeps the last valid profile on a timeout       0.11s  
+  ⨯ ordering and duplicates → it does not let an older revision that ar… 0.17s  
+  ⨯ ordering and duplicates → it processes a duplicate delivery of the…  0.13s  
   ────────────────────────────────────────────────────────────────────────────  
    FAILED  Tests\Feature\ProfileRefreshRegressionTest > `response format` →…    
   Failed asserting that 0 is identical to 121000.
@@ -192,5 +192,5 @@
 
 
   Tests:    10 failed, 2 passed (14 assertions)
-  Duration: 1.32s
+  Duration: 4.44s
 

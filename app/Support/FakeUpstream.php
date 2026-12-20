@@ -24,8 +24,11 @@ class FakeUpstream
      */
     public function configureAccount(string $account, array $options): void
     {
+        $stormSeconds = $options['storm_seconds'] ?? 0;
+
         Redis::hmset(self::PREFIX."account:{$account}", [
-            'storm_until' => microtime(true) + ($options['storm_seconds'] ?? 0),
+            // 0 rather than "now" when there is no storm, so a clock that steps back cannot start one.
+            'storm_until' => $stormSeconds > 0 ? microtime(true) + $stormSeconds : 0,
             'rate_per_sec' => $options['rate_per_sec'] ?? 0,
             'error_ratio' => $options['error_ratio'] ?? 0.2,
             'latency_ms' => $options['latency_ms'] ?? 40,
